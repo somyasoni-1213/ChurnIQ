@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235145e5'/%3E%3Ctext x='50' y='72' font-size='70' text-anchor='middle' fill='white' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | ChurnIQ</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reports.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <span>Churn<span class="logo-light">IQ</span></span>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav>
+                <a href="index.html" class="nav-link"><span>▦</span> Dashboard</a>
+                <a href="customers.html" class="nav-link"><span>♙</span> Customers</a>
+                <a href="prediction.html" class="nav-link"><span>◈</span> Churn Prediction</a>
+                <a href="segments.html" class="nav-link"><span>◉</span> Segmentation</a>
+                <a href="insights.html" class="nav-link"><span>⌁</span> Insights</a>
+            </nav>
+
+            <p class="menu-heading second-heading">MANAGEMENT</p>
+
+            <nav>
+                <a href="reports.html" class="nav-link active"><span>▤</span> Reports</a>
+                <a href="settings.html" class="nav-link"><span>⚙</span> Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <span class="dots">•••</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Reports</h1>
+                    <p>Track customer retention and monthly business performance from <code>customers.csv</code>.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="secondary-btn" onclick="window.print()">Print Report</button>
+                    <button class="primary-btn" id="exportBtn">Export CSV</button>
+                </div>
+            </header>
+
+            <section class="report-filter">
+                <div>
+                    <label for="periodFilter">Report Period</label>
+                    <select id="periodFilter">
+                        <option value="all">Last 12 Months</option>
+                        <option value="last6">Last 6 Months</option>
+                        <option value="last3">Last 3 Months</option>
+                    </select>
+                </div>
+                <p id="reportDate">Report Overview</p>
+            </section>
+
+            <section class="report-stats">
+                <div class="report-card">
+                    <div class="report-icon purple">👥</div>
+                    <p>Total Customers</p>
+                    <h2 id="totalCustomers">0</h2>
+                    <small>Total accounts in CSV</small>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon green">✓</div>
+                    <p>Retained Customers</p>
+                    <h2 id="retainedCustomers">0</h2>
+                    <small>Active accounts</small>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon red">↗</div>
+                    <p>Churned Customers</p>
+                    <h2 id="churnedCustomers">0</h2>
+                    <small>Cancelled accounts</small>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon blue">%</div>
+                    <p>Overall Churn Rate</p>
+                    <h2 id="averageChurn">0%</h2>
+                    <small>Percentage churned</small>
+                </div>
+            </section>
+
+            <section class="report-chart-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Monthly Performance</h2>
+                        <p>Active vs churned customer counts by month</p>
+                    </div>
+                </div>
+
+                <div class="report-chart-box">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </section>
+
+            <section class="report-table-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Detailed Monthly Report</h2>
+                        <p>Month-wise customer performance summary</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Total Customers</th>
+                                <th>Retained</th>
+                                <th>Churned</th>
+                                <th>Churn Rate</th>
+                                <th>Retention Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="report-footer">
+                <p>ChurnIQ Customer Intelligence Dashboard</p>
+                <small>Generated directly from customers.csv.</small>
+            </footer>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="reports.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235145e5'/%3E%3Ctext x='50' y='72' font-size='70' text-anchor='middle' fill='white' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers | ChurnIQ</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="customers.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <span>Churn<span class="logo-light">IQ</span></span>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav>
+                <a href="index.html" class="nav-link"><span>▦</span> Dashboard</a>
+                <a href="customers.html" class="nav-link active"><span>♙</span> Customers</a>
+                <a href="prediction.html" class="nav-link"><span>◈</span> Churn Prediction</a>
+                <a href="segments.html" class="nav-link"><span>◉</span> Segmentation</a>
+                <a href="insights.html" class="nav-link"><span>⌁</span> Insights</a>
+            </nav>
+
+            <p class="menu-heading second-heading">MANAGEMENT</p>
+
+            <nav>
+                <a href="reports.html" class="nav-link"><span>▤</span> Reports</a>
+                <a href="settings.html" class="nav-link"><span>⚙</span> Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <span class="dots">•••</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Customer Analysis</h2>
+                    <p>Manage and analyze your customer database stored in <code>customers.csv</code>.</p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="date-display" id="currentDate"></div>
+                    <button class="export-btn" id="exportBtn">↓ Export Customers</button>
+                </div>
+            </header>
+
+            <!-- CUSTOMER STATISTICS -->
+            <section class="customer-stats">
+                <div class="customer-stat-card">
+                    <div class="customer-stat-icon blue">♙</div>
+                    <p>Total Customers</p>
+                    <h2 id="statTotal">0</h2>
+                    <small>All registered customers</small>
+                </div>
+
+                <div class="customer-stat-card">
+                    <div class="customer-stat-icon green">✓</div>
+                    <p>Active Customers</p>
+                    <h2 id="statActive">0</h2>
+                    <small id="statActivePct">0% of total customers</small>
+                </div>
+
+                <div class="customer-stat-card">
+                    <div class="customer-stat-icon red">⚠</div>
+                    <p>At Risk Customers</p>
+                    <h2 id="statAtRisk">0</h2>
+                    <small>Active with risk score ≥ 50</small>
+                </div>
+
+                <div class="customer-stat-card">
+                    <div class="customer-stat-icon orange">✕</div>
+                    <p>Churned Customers</p>
+                    <h2 id="statChurned">0</h2>
+                    <small id="statChurnedPct">0% of total customers</small>
+                </div>
+            </section>
+
+            <!-- CUSTOMER TABLE & CSV MANAGER -->
+            <section class="customer-section">
+
+                <div id="csvImportSection" style="padding:18px 23px;border-bottom:1px solid #edf0f5;background:#fafbff;">
+                    <h3>CSV Dataset Manager</h3>
+                    <p style="margin:6px 0 12px;color:#64748b;font-size:12px;">Upload a CSV with the required columns to replace <code>customers.csv</code>, or export a backup first.</p>
+                    <form id="csvImportForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                        <input type="file" id="csvImportFile" accept=".csv" required>
+                        <button class="add-customer-btn" type="submit">Import CSV</button>
+                    </form>
+                    <p id="csvImportMessage" role="status" style="margin-top:8px;font-size:12px;color:#4f46e5;"></p>
+                </div>
+
+                <div class="customer-section-header">
+                    <div>
+                        <h3>All Customers</h3>
+                        <p>View, filter, and update your customer database.</p>
+                    </div>
+                    <button class="add-customer-btn" id="addCustomerBtn">+ Add Customer</button>
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" id="searchCustomer" placeholder="Search by name, ID, or state...">
+                    </div>
+
+                    <select id="planFilter">
+                        <option value="">All Plans</option>
+                        <option value="Basic">Basic</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Churned">Churned</option>
+                    </select>
+
+                    <select id="riskFilter">
+                        <option value="">All Risk Levels</option>
+                        <option value="High">High Risk</option>
+                        <option value="Medium">Medium Risk</option>
+                        <option value="Low">Low Risk</option>
+                    </select>
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CUSTOMER</th>
+                                <th>PLAN</th>
+                                <th>MONTHLY CHARGES</th>
+                                <th>TENURE</th>
+                                <th>CHURN RISK</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="customer-table-footer">
+                    <span id="resultCount">Showing 0 customers</span>
+                    <span>Customer Intelligence Database (customers.csv)</span>
+                </div>
+            </section>
+
+            <!-- CUSTOMER DETAILS MODAL -->
+            <div class="modal-overlay" id="customerModal">
+                <div class="customer-modal">
+                    <div class="modal-header">
+                        <div>
+                            <h3>Customer Details</h3>
+                            <p>Complete customer information &amp; quick actions</p>
+                        </div>
+                        <button id="closeModal" class="close-modal">&times;</button>
+                    </div>
+                    <div id="customerDetails"></div>
+                </div>
+            </div>
+
+            <!-- ADD CUSTOMER MODAL -->
+            <div class="modal-overlay" id="addModal">
+                <div class="customer-modal">
+                    <div class="modal-header">
+                        <div>
+                            <h3>Add New Customer</h3>
+                            <p>Saves directly to customers.csv</p>
+                        </div>
+                        <button id="closeAddModal" class="close-modal">&times;</button>
+                    </div>
+
+                    <form id="addCustomerForm">
+                        <label>Customer Name</label>
+                        <input type="text" id="newName" required>
+
+                        <label>Subscription Plan</label>
+                        <select id="newPlan">
+                            <option value="Basic">Basic</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Premium">Premium</option>
+                        </select>
+
+                        <label>Contract Type</label>
+                        <select id="newContract">
+                            <option value="Monthly">Monthly</option>
+                            <option value="Annual">Annual</option>
+                        </select>
+
+                        <label>Monthly Charges (₹)</label>
+                        <input type="number" id="newCharges" step="0.01" min="0" required>
+
+                        <label>Tenure (Months)</label>
+                        <input type="number" id="newTenure" min="0" value="12" required>
+
+                        <label>Initial Churn Score (0-100)</label>
+                        <input type="number" id="newScore" min="0" max="100" value="25" required>
+
+                        <button type="submit" class="add-customer-btn submit-btn">Save Customer</button>
+                    </form>
+                </div>
+            </div>
+
+            <footer>
+                © 2026 ChurnIQ. Customer Intelligence Dashboard.
+            </footer>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="customers.js"></script>
+</body>
+
+</html>

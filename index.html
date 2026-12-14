@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235145e5'/%3E%3Ctext x='50' y='72' font-size='70' text-anchor='middle' fill='white' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnIQ | Customer Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <span>Churn<span class="logo-light">IQ</span></span>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav>
+                <a href="index.html" class="nav-link active" data-section="dashboard">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="customers.html" class="nav-link" data-section="customers">
+                    <span>♙</span> Customers
+                </a>
+                <a href="prediction.html" class="nav-link">
+                    <span>◈</span> Churn Prediction
+                </a>
+                <a href="segments.html" class="nav-link">
+                    <span>◉</span> Segmentation
+                </a>
+                <a href="insights.html" class="nav-link">
+                    <span>⌁</span> Insights
+                </a>
+            </nav>
+
+            <p class="menu-heading second-heading">MANAGEMENT</p>
+
+            <nav>
+                <a href="reports.html" class="nav-link" data-section="reports">
+                    <span>▤</span> Reports
+                </a>
+                <a href="settings.html" class="nav-link" data-section="settings">
+                    <span>⚙</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <span class="dots">•••</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Live customer churn metrics loaded directly from <code>customers.csv</code>.</p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="date-display" id="currentDate"></div>
+                    <button class="export-btn" id="exportBtn">↓ Export Report</button>
+                </div>
+            </header>
+
+            <section id="dashboard" class="page-section">
+
+                <!-- KPI CARDS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Customers</span>
+                            <span class="stat-icon blue">♙</span>
+                        </div>
+                        <h1 id="totalCustomers">0</h1>
+                        <p class="positive">Live <span>from customers.csv</span></p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Churn Rate</span>
+                            <span class="stat-icon red">↗</span>
+                        </div>
+                        <h1 id="churnRate">0%</h1>
+                        <p class="negative">Retention <span id="retentionPct">0%</span></p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Retained Customers</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <h1 id="activeCustomers">0</h1>
+                        <p class="positive">Active <span>subscriptions</span></p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Revenue at Risk</span>
+                            <span class="stat-icon orange">₹</span>
+                        </div>
+                        <h1 id="revenueAtRisk">₹0</h1>
+                        <p class="negative">Monthly <span>churned revenue</span></p>
+                    </div>
+                </div>
+
+                <!-- CHARTS -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Churn Rate Overview</h3>
+                                <p>Monthly active vs churned customer trend</p>
+                            </div>
+                            <select id="chartPeriod">
+                                <option value="6">Last 6 months</option>
+                                <option value="12">Last 12 months</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="churnChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card segment-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Customer Distribution</h3>
+                                <p>Active vs churned customers</p>
+                            </div>
+                        </div>
+                        <div class="doughnut-container">
+                            <canvas id="customerChart"></canvas>
+                        </div>
+                        <div class="legend">
+                            <div><span class="dot active-dot"></span> Active <strong id="legendActivePct">0%</strong></div>
+                            <div><span class="dot churn-dot"></span> Churned <strong id="legendChurnPct">0%</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INSIGHTS -->
+                <div class="insights-grid">
+                    <div class="insight-card" onclick="location.href='customers.html'" style="cursor:pointer;">
+                        <div class="insight-icon">⚠</div>
+                        <div>
+                            <h4>High Risk Customers</h4>
+                            <h2 id="highRiskCustomers">0</h2>
+                            <p>Churn score 70 or above</p>
+                        </div>
+                        <span class="insight-arrow">→</span>
+                    </div>
+
+                    <div class="insight-card" onclick="location.href='insights.html'" style="cursor:pointer;">
+                        <div class="insight-icon purple">✦</div>
+                        <div>
+                            <h4>Top Churn Reason</h4>
+                            <h2 id="topReason">—</h2>
+                            <p>Most reported cancellation reason</p>
+                        </div>
+                        <span class="insight-arrow">→</span>
+                    </div>
+
+                    <div class="insight-card" onclick="location.href='prediction.html'" style="cursor:pointer;">
+                        <div class="insight-icon green">↗</div>
+                        <div>
+                            <h4>Retention Opportunity</h4>
+                            <h2 id="retentionOpportunity">₹0</h2>
+                            <p>Monthly revenue from at-risk active users</p>
+                        </div>
+                        <span class="insight-arrow">→</span>
+                    </div>
+                </div>
+
+                <!-- CUSTOMER TABLE -->
+                <div class="table-card" id="customers">
+                    <div class="table-header">
+                        <div>
+                            <h3>Recent Customers</h3>
+                            <p>Monitor customer activity and churn risk</p>
+                        </div>
+
+                        <div class="table-actions">
+                            <input type="text" id="searchInput" placeholder="Search customers...">
+                            <select id="riskFilter">
+                                <option value="">All Risks</option>
+                                <option value="High">High Risk</option>
+                                <option value="Medium">Medium Risk</option>
+                                <option value="Low">Low Risk</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Plan</th>
+                                    <th>Monthly Charges</th>
+                                    <th>Tenure</th>
+                                    <th>Churn Risk</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customerTable"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="customerCount">Showing 0 customers</span>
+                        <a href="customers.html" style="color:#4f46e5;font-weight:600;text-decoration:none;">View all customers →</a>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer>
+                © 2026 ChurnIQ. Customer Intelligence Dashboard.
+            </footer>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

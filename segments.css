@@ -1,0 +1,422 @@
+/* SEGMENTATION INTRO */
+
+.segment-intro {
+    background: linear-gradient(120deg, #eef2ff, #f5f3ff);
+    border: 1px solid #e0e7ff;
+    border-radius: 13px;
+    padding: 27px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.intro-tag {
+    color: #4f46e5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.segment-intro h2 {
+    font-size: 23px;
+    margin-top: 10px;
+}
+
+.segment-intro p {
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 9px;
+    line-height: 1.7;
+}
+
+.segment-intro-icon {
+    width: 65px;
+    height: 65px;
+    background: white;
+    color: #4f46e5;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+}
+
+
+/* OVERVIEW */
+
+.segment-overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.segment-stat-card {
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.segment-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.segment-stat-card h2 {
+    font-size: 26px;
+    margin: 16px 0 7px;
+}
+
+.segment-stat-card small {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+
+/* COMMON SECTION */
+
+.segment-section,
+.segment-chart-card,
+.segment-table-card {
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.segment-section {
+    margin-bottom: 22px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-title h3 {
+    font-size: 14px;
+}
+
+.section-title p {
+    color: #94a3b8;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+
+/* SEGMENT CARDS */
+
+.segment-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.segment-card {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: left;
+    font-family: inherit;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.segment-card:hover {
+    transform: translateY(-3px);
+}
+
+.segment-card.selected {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+.segment-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.segment-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 17px;
+}
+
+.segment-arrow {
+    font-size: 17px;
+}
+
+.segment-card h3 {
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+.segment-card p {
+    font-size: 9px;
+    margin-top: 6px;
+    min-height: 23px;
+}
+
+.segment-card strong {
+    display: inline-block;
+    font-size: 23px;
+    margin-top: 12px;
+}
+
+.segment-card small {
+    display: block;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.high-value {
+    background: #f5f3ff;
+    border-color: #ede9fe;
+    color: #6d28d9;
+}
+
+.high-value .segment-icon {
+    background: #ede9fe;
+}
+
+.loyal {
+    background: #ecfdf5;
+    border-color: #d1fae5;
+    color: #047857;
+}
+
+.loyal .segment-icon {
+    background: #d1fae5;
+}
+
+.new {
+    background: #eff6ff;
+    border-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.new .segment-icon {
+    background: #dbeafe;
+}
+
+.at-risk {
+    background: #fff1f2;
+    border-color: #ffe4e6;
+    color: #be123c;
+}
+
+.at-risk .segment-icon {
+    background: #ffe4e6;
+}
+
+.low-engagement {
+    background: #fffbeb;
+    border-color: #fef3c7;
+    color: #b45309;
+}
+
+.low-engagement .segment-icon {
+    background: #fef3c7;
+}
+
+
+/* CHARTS */
+
+.segment-charts {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.segment-chart-card {
+    min-width: 0;
+}
+
+.segment-doughnut {
+    height: 210px;
+    position: relative;
+}
+
+.segment-bar {
+    height: 250px;
+    position: relative;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    color: #64748b;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+
+/* TABLE */
+
+.table-title {
+    margin-bottom: 18px;
+}
+
+.segment-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.segment-filters input,
+.segment-filters select {
+    padding: 11px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: white;
+    font-family: inherit;
+    font-size: 10px;
+    outline: none;
+}
+
+.segment-filters input {
+    flex: 1;
+    min-width: 0;
+}
+
+.segment-filters input:focus,
+.segment-filters select:focus {
+    border-color: #4f46e5;
+}
+
+.clear-filter {
+    background: #eef2ff;
+    color: #4f46e5;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 13px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.segment-badge {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.segment-badge.high-value {
+    background: #ede9fe;
+}
+
+.segment-badge.loyal {
+    background: #d1fae5;
+}
+
+.segment-badge.new {
+    background: #dbeafe;
+}
+
+.segment-badge.at-risk {
+    background: #ffe4e6;
+}
+
+.segment-badge.low-engagement {
+    background: #fef3c7;
+}
+
+.segment-table-footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    margin-top: 5px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .segment-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1000px) {
+    .segment-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .segment-charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .segment-intro {
+        padding: 20px;
+    }
+
+    .segment-intro h2 {
+        font-size: 18px;
+    }
+
+    .segment-intro-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .segment-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .segment-section,
+    .segment-chart-card,
+    .segment-table-card {
+        padding: 15px;
+    }
+
+    .segment-filters {
+        flex-direction: column;
+    }
+
+    .segment-filters select {
+        width: 100%;
+    }
+
+    .segment-card {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .segment-cards {
+        grid-template-columns: 1fr;
+    }
+}
